@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta property="og:image" content="https://la-perla-domos.vercel.app/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="La Perla Domos: 8 domos en el bosque de Tío Tom, Punta Ballena">
+<meta property="og:title" content="La Perla Domos · 8 domos en el bosque de Punta Ballena">
+<meta property="og:description" content="Domos con spa, Dolfo Resto y El Bambú para eventos, en Tío Tom.">
+<meta property="og:url" content="https://la-perla-domos.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Perla Domos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://la-perla-domos.vercel.app/img/og.jpg?v=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Perla Domos · 8 domos en el bosque de Tío Tom, Punta Ballena</title>
+<meta name="description" content="Ocho domos geodésicos entre pinos en Tío Tom, Punta Ballena. Spa con tina y sauna, piscina, Dolfo Resto y el salón El Bambú para eventos.">
+<meta name="theme-color" content="#3C452A">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('con-intro');</script>
+<link rel="preload" href="fonts/bellefair-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/h11-900.webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/h33-1600.webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="stylesheet" href="css/estilo.css?v=13">
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="intro__red" id="introRed"></svg>
+  <div class="intro__logo">
+    <svg class="logo-domos" viewBox="0 0 300 120" aria-hidden="true"><g class="trazo"></g></svg>
+    <div class="intro__nombre"><span class="lp">LA PERLA</span><span class="dm">Domos</span></div>
+  </div>
+</div>
+
+<header class="barra" id="barra">
+  <a class="barra__logo" href="#inicio" aria-label="La Perla Domos, inicio">
+    <svg class="logo-mini" viewBox="0 0 300 120" aria-hidden="true"><g class="trazo"></g></svg>
+    <span>LA PERLA <i>Domos</i></span>
+  </a>
+  <nav class="barra__nav" aria-label="Secciones">
+    <a href="#domos">Domos</a><a href="#asomate">La casa</a><a href="#eventos-cta">Eventos</a><a href="#llegar">Cómo llegar</a>
+  </nav>
+  <a class="barra__accion" href="#noches"><span>Ver noches libres</span></a>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO · facetas -->
+  <section class="ha" aria-label="La Perla Domos">
+    <svg class="ha__red" id="haRed" aria-hidden="true"></svg>
+    <div class="ha__hex" id="haHex">
+      <div class="ha__hexin">
+        <svg class="logo-domos logo-domos--hex" viewBox="0 0 300 120" aria-hidden="true"><g class="trazo"></g></svg>
+        <h1 class="ha__marca"><span class="lp">LA PERLA</span><span class="dm">Domos</span></h1>
+        <p class="ha__bajada">8 domos en el bosque de Tío Tom<br>Punta Ballena · Uruguay</p>
+        <a class="btn-hex" href="#noches"><span>Ver noches libres</span></a>
+      </div>
+    </div>
+    <p class="ha__nota"><b>8,9</b> en Booking · <b>4,7</b> en Google</p>
+  </section>
+
+  <!-- UNIDADES -->
+  <section class="unidades" id="domos" aria-labelledby="uT">
+    <header class="cab rv">
+      <p class="kicker">Dónde dormís</p>
+      <h2 id="uT" class="h2">Elegí dónde dormir.</h2>
+      <div class="filtro" role="group" aria-label="¿Cuántos son?">
+        <span>¿Cuántos son?</span>
+        <button type="button" data-p="2" aria-pressed="false">Somos 2</button>
+        <button type="button" data-p="4" aria-pressed="false">Somos 3 o 4</button>
+      </div>
+      <p class="filtro__nota" id="filtroNota" aria-live="polite"></p>
+    </header>
+    <div class="u-grid" id="uGrid"></div>
+  </section>
+
+  <!-- WOW · el domo de las perlas -->
+  <section class="wow" id="asomate" aria-labelledby="wowT">
+    <header class="wow__cab rv">
+      <p class="kicker">Asomate a La Perla</p>
+      <h2 id="wowT" class="h2">Cada triángulo, un rincón.</h2>
+      <p class="wow__inv">Tocá una perla del domo.</p>
+    </header>
+    <div class="wow__obj rv">
+      <div class="wow__domo" id="domo">
+        <svg id="domoSvg" viewBox="0 -490 1000 594" role="img" aria-label="Domo geodésico con ocho perlas para tocar"></svg>
+        <div class="wow__tip" id="domoTip" hidden></div>
+      </div>
+      <div class="deck" id="deck" aria-live="polite">
+        <div class="deck__idle" id="deckIdle">
+          <p class="deck__n">8 rincones</p>
+          <p class="deck__h">Ocho perlas, ocho rincones.</p>
+          <p class="deck__d">Cada una abre un lugar de la casa: la tina, el sauna, la piscina, Dolfo Resto, El Bambú y la noche.</p>
+        </div>
+        <div class="deck__ficha" id="deckFicha" hidden>
+          <div class="deck__top"><p class="deck__n" id="fN">01 / 08</p><p class="deck__chip" id="fChip">Spa</p></div>
+          <h3 class="deck__h" id="fH">Tina nórdica</h3>
+          <p class="deck__d" id="fD"></p>
+          <div class="deck__pie">
+            <a class="btn-hex" id="fCta" href="#noches"><span>Ver noches libres</span></a>
+            <div class="deck__flechas">
+              <button type="button" class="flecha" id="fPrev" aria-label="Rincón anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="flecha" id="fNext" aria-label="Rincón siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA de la casa -->
+  <section class="casa" id="casa" aria-labelledby="cT">
+    <header class="cab rv">
+      <p class="kicker">La casa en fotos</p>
+      <h2 id="cT" class="h2">Todo lo que pasa entre los domos.</h2>
+      <div class="chips" role="tablist" aria-label="Lugares" id="cChips"></div>
+    </header>
+    <div class="mosaico rv" id="mosaico"></div>
+    <div class="casa__pie"><button type="button" class="link-sub" id="cTodas">Ver las 5 fotos</button></div>
+  </section>
+
+  <!-- EVENTOS (CTA a popup) -->
+  <section class="eventos" id="eventos-cta" aria-labelledby="eT">
+    <div class="eventos__in rv">
+      <div class="eventos__foto"><img src="img/w-bambu-760.webp" srcset="img/w-bambu-760.webp 760w, img/w-bambu-1400.webp 1400w" sizes="(min-width:900px) 420px, 80vw" width="760" height="1013" alt="Mesa armada en el salón El Bambú" loading="lazy" decoding="async"></div>
+      <div class="eventos__txt">
+        <p class="kicker kicker--claro">Salón El Bambú</p>
+        <h2 id="eT" class="h2 h2--claro">Tu evento, adentro de un domo.</h2>
+        <p>Cumpleaños, encuentros de empresa, masterclass y noches como la Oasis Night: El Bambú y Dolfo Resto se arman para lo que estés pensando.</p>
+        <button type="button" class="btn-hex btn-hex--claro" data-abre="eventos"><span>Consultar un evento</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA CUENTA -->
+  <section class="noches" id="noches" aria-labelledby="nT">
+    <header class="cab cab--claro rv">
+      <p class="kicker kicker--claro">Tus noches</p>
+      <h2 id="nT" class="h2 h2--claro">Tus noches en La Perla.</h2>
+      <p class="cab__bajada">Tocá el día que llegás y el día que te vas. La cuenta se arma sola y seguís en su sistema de reservas con esas fechas.</p>
+    </header>
+    <div class="cuenta rv">
+      <div class="cal">
+        <div class="cal__tipos" role="radiogroup" aria-label="Elegí dónde dormir" id="calTipos"></div>
+        <div class="cal__nav">
+          <button type="button" class="flecha flecha--osc" id="calPrev" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <p class="cal__ayuda" id="calAyuda">Tocá el día que llegás</p>
+          <button type="button" class="flecha flecha--osc" id="calNext" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="cal__meses" id="calMeses"></div>
+        <p class="cal__nota"><span style="white-space:nowrap">Llegada desde las 14:00 hs</span> · <span style="white-space:nowrap">salida hasta las 11:00 hs</span></p>
+      </div>
+      <div class="ticket" id="ticket">
+        <div class="ticket__foto"><img id="tFoto" src="img/u-dlx-1-760.webp" width="760" height="506" alt="" loading="lazy" decoding="async"><p id="tNom">Domo Deluxe</p></div>
+        <div class="ticket__cuerpo">
+          <div class="ticket__fila"><span>Llegás</span><b id="tIn">—</b></div>
+          <div class="ticket__fila"><span>Te vas</span><b id="tOut">—</b></div>
+          <div class="ticket__fila ticket__fila--linea"><span id="tCalc">Elegí tus noches</span><b id="tSub">—</b></div>
+          <p class="ticket__nota">Con desayuno buffet. Tarifa de referencia de enero en su sistema; el precio final lo confirma la reserva.</p>
+          <p class="ticket__total" id="tTotal">desde US$ 330 <small>la noche</small></p>
+          <a class="btn-hex ticket__cta" id="tCta" href="https://hotels.cloudbeds.com/es/reservation/F5CAS2" target="_blank" rel="noopener"><span>Seguir con la reserva</span></a>
+          <a class="link-sub" id="tWa" href="https://wa.me/59893771623" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO LLEGAR -->
+  <section class="llegar" id="llegar" aria-labelledby="lT">
+    <div class="llegar__datos rv">
+      <p class="kicker">Cómo llegar</p>
+      <h2 id="lT" class="h2">En el bosque de Tío Tom.</h2>
+      <p class="llegar__dir">Calle 7 esq. El Mástil, Chihuahua<br>Punta Ballena, Maldonado · Uruguay</p>
+      <ul class="llegar__lista">
+        <li><b>Llegada</b><span>desde las 14:00 hs</span></li>
+        <li><b>Salida</b><span>hasta las 11:00 hs</span></li>
+        <li><b>Playa Solanas</b><span>a 7 minutos a pie</span></li>
+        <li><b>Aeropuerto</b><span>a 2 km</span></li>
+      </ul>
+      <div class="llegar__btns">
+        <a class="btn-hex" href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.87359619,-55.07801437" target="_blank" rel="noopener"><span>Cómo llegar</span></a>
+        <a class="link-sub" href="https://wa.me/59893771623" target="_blank" rel="noopener">+598 93 771 623</a>
+      </div>
+    </div>
+    <div class="llegar__mapa rv">
+      <iframe title="Mapa de La Perla Domos" src="https://maps.google.com/maps?q=-34.87359619,-55.07801437&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie__in">
+    <div class="pie__marca">
+      <svg class="logo-domos logo-pie" viewBox="0 0 300 120" aria-hidden="true"><g class="trazo"></g></svg>
+      <p><span class="lp">LA PERLA</span><span class="dm">Domos</span></p>
+    </div>
+    <div class="pie__col">
+      <p>Calle 7 esq. El Mástil, Tío Tom<br>Punta Ballena, Uruguay</p>
+    </div>
+    <div class="pie__col">
+      <a href="https://wa.me/59893771623" target="_blank" rel="noopener">WhatsApp +598 93 771 623</a>
+      <a href="https://www.instagram.com/laperladomos/" target="_blank" rel="noopener">Instagram @laperladomos</a>
+      <span>reservas@laperlahotel.uy</span>
+    </div>
+  </div>
+  <p class="credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+</footer>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotos" hidden>
+  <div class="visor__top"><p class="visor__tit" id="vTit"></p><p class="visor__cnt" id="vCnt">1 / 1</p><button type="button" class="visor__x" id="vX" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="visor__pista" id="vPista"></div>
+  <button type="button" class="visor__fl visor__fl--izq" id="vPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="visor__fl visor__fl--der" id="vNext" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="visor__pie" id="vPie"><a class="btn-hex btn-hex--claro" id="vFechas" href="#noches"><span>Ver fechas</span></a></div>
+</div>
+
+<div class="pop" id="pop-eventos" role="dialog" aria-modal="true" aria-labelledby="evT" hidden>
+  <div class="pop__caja">
+    <button type="button" class="pop__x" data-cierra aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="kicker">Salón El Bambú</p>
+    <h2 id="evT" class="pop__h">Contanos tu evento</h2>
+    <form id="fEv" novalidate>
+      <label for="evTipo">Qué festejan</label>
+      <select id="evTipo" required><option value="">Elegí</option><option>Cumpleaños</option><option>Evento de empresa</option><option>Masterclass o taller</option><option>Casamiento o aniversario</option><option>Otro</option></select>
+      <div class="pop__dos">
+        <div><label for="evFecha">Fecha</label><input id="evFecha" type="date" required></div>
+        <div><label for="evPers">Personas</label><input id="evPers" type="number" inputmode="numeric" min="2" max="300" placeholder="40" required></div>
+      </div>
+      <label for="evNom">Tu nombre</label>
+      <input id="evNom" type="text" autocomplete="name" placeholder="Nombre y apellido" required>
+      <p class="pop__err" id="evErr" aria-live="polite">&nbsp;</p>
+      <button type="submit" class="btn-hex"><span>Enviar por WhatsApp</span></button>
+    </form>
+  </div>
+</div>
+
+<script src="js/app.js?v=14" defer></script>
+</body>
+</html>
