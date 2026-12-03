@@ -22,9 +22,10 @@
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('con-intro');</script>
 <link rel="preload" href="fonts/bellefair-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/allura-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/h11-900.webp" media="(max-width: 767px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/h33-1600.webp" media="(min-width: 768px)" fetchpriority="high">
-<link rel="stylesheet" href="css/estilo.css?v=15">
+<link rel="stylesheet" href="css/estilo.css?v=26">
 </head>
 <body>
 
@@ -238,6 +239,11 @@
   </div>
 </div>
 
-<script src="js/app.js?v=14" defer></script>
+<button type="button" class="reservar-fijo" id="reservarFijo" aria-label="Reservar: ver fechas y precios">
+  <svg class="reservar-fijo__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+  <span>Reservar</span><small>desde US$ 310</small>
+</button>
+
+<script src="js/app.js?v=26" defer></script>
 </body>
 </html>

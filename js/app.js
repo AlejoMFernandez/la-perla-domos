@@ -148,16 +148,16 @@ function abrirIntro() {
   let fin = 0;
   introRed.forEach(p => {
     const d = Math.hypot(p._c[0] - introC[0], p._c[1] - introC[1]) / maxD;
-    const delay = 250 + d * (dk ? 820 : 620) + Math.random() * 90;
-    fin = Math.max(fin, delay + 420);
-    p.animate([{ transform: 'scale(1)' }, { transform: 'scale(.02) rotate(60deg)' }], { duration: 420, delay, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
+    const delay = 120 + d * (dk ? 620 : 480) + Math.random() * 70;
+    fin = Math.max(fin, delay + 380);
+    p.animate([{ transform: 'scale(1)' }, { transform: 'scale(.02) rotate(60deg)' }], { duration: 380, delay, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' });
   });
-  setTimeout(abierto, 450);
+  setTimeout(abierto, 220);
   setTimeout(() => intro.remove(), fin + 60);
 }
 function abierto() { D.classList.add('intro-listo'); $('.ha').classList.add('listo'); }
 
-/* ---------- HERO · facetas ---------- */
+/* ---------- HERO · facetas (caras en HTML: giran en la GPU) ---------- */
 let haTimer = null;
 function heroA() {
   const sec = $('.ha'), svg = $('#haRed');
@@ -169,51 +169,76 @@ function heroA() {
   introS = s; introC = C;
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   svg.innerHTML = '';
+  let cont = $('.ha__caras'); if (cont) cont.remove();
+  cont = document.createElement('div'); cont.className = 'ha__caras'; sec.insertBefore(cont, svg);
   const tris = red(w, h, s, C);
   const fotos = dk ? ['h33', 'h16', 'h40'] : ['h11', 'h15', 'h69'];
+  const src = f => dk ? `img/${f}-${devicePixelRatio > 1.3 ? 1600 : 900}.webp` : `img/${f}-900.webp`;
   const zona = t => dk ? (t.c[0] < w * 0.36 ? 0 : t.c[0] > w * 0.64 ? 2 : 1) : 0;
   const nz = dk ? 3 : 1;
-  const defs = el('defs', {}, svg);
-  const diferidas = [];
+  const zonas = [];
   for (let z = 0; z < nz; z++) {
     const zt = tris.filter(t => !t.hex && zona(t) === z);
     const xs = zt.flatMap(t => t.p.map(q => q[0]));
     const b = dk ? [Math.max(0, Math.min(...xs)), 0, Math.min(w, Math.max(...xs)) - Math.max(0, Math.min(...xs)), h] : [0, 0, w, h];
-    fotos.forEach((f, i) => {
-      const pat = el('pattern', { id: `pa-${z}-${i}`, patternUnits: 'userSpaceOnUse', x: 0, y: 0, width: w, height: h }, defs);
-      el('rect', { width: w, height: h, fill: '#3C452A' }, pat);
-      const im = el('image', { x: b[0], y: b[1], width: b[2], height: f === 'h16' && dk ? b[3] + h * 0.07 : b[3], preserveAspectRatio: f === 'h16' ? 'xMidYMax slice' : 'xMidYMid slice' }, pat);
-      if ((dk && i === z) || (!dk && i === 0)) im.setAttribute('href', IMG(f, dk)); else { im.dataset.href = IMG(f, dk); diferidas.push(im); }
-    });
+    const caja = (lay, x0, y0) => { const f = document.createElement('i'); Object.assign(f.style, { left: (b[0] - x0) + 'px', top: (b[1] - y0) + 'px', width: b[2] + 'px', height: `calc(${b[3]}px * var(--esc,1))` }); return f; };
+    const capa = (cls) => {
+      const lay = document.createElement('div'); lay.className = 'ha__capa ' + cls; cont.appendChild(lay);
+      const caras = zt.map(t => {
+        const x0 = Math.min(...t.p.map(q => q[0])), y0 = Math.min(...t.p.map(q => q[1]));
+        const x1 = Math.max(...t.p.map(q => q[0])), y1 = Math.max(...t.p.map(q => q[1]));
+        const d = document.createElement('div'); d.className = 'cara';
+        Object.assign(d.style, { left: x0 + 'px', top: y0 + 'px', width: (x1 - x0 + .6) + 'px', height: (y1 - y0 + .6) + 'px',
+          clipPath: `polygon(${t.p.map(q => `${(q[0] - x0).toFixed(1)}px ${(q[1] - y0).toFixed(1)}px`).join(',')})` });
+        d.appendChild(caja(lay, x0, y0)); lay.appendChild(d); d._c = t.c;
+        return d;
+      });
+      return { lay, caras };
+    };
+    // la de abajo: un solo bloque recortado con la forma de toda la zona
+    const ab = document.createElement('div'); ab.className = 'ha__capa abajo'; cont.appendChild(ab);
+    ab.style.clipPath = `path('${zt.map(t => 'M' + t.p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L') + 'Z').join(' ')}')`;
+    const abi = caja(ab, 0, 0); ab.appendChild(abi);
+    const abajo = { lay: ab, caras: [] };
+    const arriba = capa('arriba');
+    zonas.push({ abajo, arriba, i: dk ? z : 0 });
   }
-  setTimeout(() => diferidas.forEach(im => im.setAttribute('href', im.dataset.href)), 3200);
-  const gB = el('g', {}, svg), gF = el('g', {}, svg), gL = el('g', {}, svg);
-  const caras = [];
-  tris.forEach(t => {
-    const d = 'M' + pts(t.p) + 'Z';
-    if (t.hex) { el('path', { d, class: 'hx' }, gF); return; }
-    const z = zona(t);
-    const fill = `url(#pa-${z}-${dk ? z : 0})`;
-    const u = el('path', { d, fill }, gB);
-    const p = el('path', { d, class: 't', fill }, gF);
-    p._z = z; p._c = t.c; p._u = u; caras.push(p);
-    el('path', { d, class: 'l' }, gL);
-  });
+  const fondo = (capa, idx) => {
+    const f = fotos[idx];
+    capa.lay.style.setProperty('--foto', `url("${new URL(src(f), location.href).href}")`);
+    capa.lay.style.setProperty('--pos', f === 'h16' && dk ? '50% 100%' : '50% 50%');
+    capa.lay.style.setProperty('--esc', f === 'h16' && dk ? '1.07' : '1');
+    capa.i = idx;
+  };
+  const listos = {};
+  const decodificar = idx => listos[idx] || (listos[idx] = new Promise(r => { const im = new Image(); im.src = src(fotos[idx]); (im.decode ? im.decode() : Promise.resolve()).then(r, r); heroA._keep = (heroA._keep || []).concat(im); }));
+  zonas.forEach(zn => { fondo(zn.arriba, zn.i); });
+  setTimeout(() => zonas.forEach(zn => { decodificar((zn.i + 1) % 3).then(() => fondo(zn.abajo, (zn.i + 1) % 3)); }), 2200);
+  el('path', { d: tris.filter(t => !t.hex).map(t => 'M' + pts(t.p) + 'Z').join(''), class: 'l' }, svg);
+  el('path', { d: tris.filter(t => t.hex).map(t => 'M' + pts(t.p) + 'Z').join(''), class: 'hx' }, svg);
   Object.assign($('#haHex').style, { left: (C[0] - s) + 'px', top: (C[1] - s * 0.866) + 'px', width: 2 * s + 'px', height: 2 * s * 0.866 + 'px' });
   $$('.ha__hexin > *').forEach((n, i) => n.style.setProperty('--d', i));
   clearInterval(haTimer);
   if (REDUCE) return;
-  let k = 0;
   haTimer = setInterval(() => {
     if (document.hidden || scrollY > h) return;
-    k++;
-    caras.forEach(p => {
-      const next = `url(#pa-${p._z}-${((dk ? p._z : 0) + k) % fotos.length})`;
-      p._u.setAttribute('fill', next);
-      const delay = (p._c[0] / w) * 900 + (p._c[1] / h) * 300 + Math.random() * 80;
-      const a = p.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.02) rotate(-60deg)', opacity: .6 }], { duration: 420, delay, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
-      a.onfinish = () => { p.setAttribute('fill', next); a.cancel(); };
-    });
+    zonas.forEach(zn => (zn.abajo.i === undefined ? Promise.reject() : decodificar(zn.abajo.i)).then(() => {
+      let fin = 0;
+      zn.arriba.caras.forEach(d => {
+        const delay = (d._c[0] / w) * 900 + (d._c[1] / h) * 300 + Math.random() * 80;
+        fin = Math.max(fin, delay + 440);
+        d.animate([{ transform: 'scale(1)' }, { transform: 'scale(.02) rotate(-60deg)' }], { duration: 440, delay, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
+      });
+      setTimeout(() => {
+        const nuevo = zn.abajo.i;
+        fondo(zn.arriba, nuevo);
+        requestAnimationFrame(() => {
+          zn.arriba.caras.forEach(d => d.getAnimations().forEach(a => a.cancel()));
+          const sig = (nuevo + 1) % 3;
+          decodificar(sig).then(() => fondo(zn.abajo, sig));
+        });
+      }, fin + 40);
+    }, () => {}));
   }, 6500);
 }
 
@@ -327,35 +352,31 @@ function galeria() {
   $('#cTodas').onclick = () => { abrirVisor(actual.nom, actual.fotos, 0); $('#vPie').hidden = true; };
 }
 
-/* ---------- WOW · el domo de las perlas ---------- */
-let wowSel = -1, wowCaras = [], wowPerlas = [];
+/* ---------- WOW · el domo de las perlas (foto con máscara de caras) ---------- */
+let wowSel = -1, wowCaras = [], wowPerlas = [], wowFotoG = null, wowDefs = null, wowN = 0;
 function wow() {
   const svg = $('#domoSvg');
   const dk = esDesk();
   const BASE = 104;
   svg.innerHTML = '';
-  const defs = el('defs', {}, svg);
+  const defs = wowDefs = el('defs', {}, svg);
   const g = el('radialGradient', { id: 'gPerla', cx: '35%', cy: '30%', r: '75%' }, defs);
   [['0', '#ffffff'], ['.35', '#f3eee8'], ['.6', '#ddd2da'], ['.8', '#cbd9d4'], ['1', '#a9b2a6']].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, g));
-  const cp = el('clipPath', { id: 'cBase' }, defs); el('rect', { x: -20, y: -520, width: 1040, height: 520 + BASE }, cp);
-  RINCONES.forEach((r, i) => {
-    const pat = el('pattern', { id: `pw-${i}`, patternUnits: 'userSpaceOnUse', x: 0, y: -490, width: 1000, height: 490 + BASE }, defs);
-    el('rect', { width: 1000, height: 490 + BASE, fill: '#3C452A' }, pat);
-    const im = el('image', { x: 0, y: 0, width: 1000, height: 490 + BASE, preserveAspectRatio: 'xMidYMid slice', class: 'wimg' }, pat);
-    im.dataset.href = FOTO(r.img, dk);
-  });
-  const gF = el('g', { 'clip-path': 'url(#cBase)' }, svg);
-  const gL = el('g', { 'clip-path': 'url(#cBase)' }, svg);
+  const cp = el('clipPath', { id: 'cBase' }, defs);
+  el('path', { d: DOMO.map(t => 'M' + pts(t) + 'Z').join('') }, cp);
+  const cb = el('clipPath', { id: 'cCorte' }, defs); el('rect', { x: -20, y: -520, width: 1040, height: 520 + BASE }, cb);
+  const gC = el('g', { 'clip-path': 'url(#cCorte)' }, svg);
   const mix = (a, b, t) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+  const gF = el('g', {}, gC);
   wowCaras = DOMO.map(t => {
-    const d = 'M' + pts(t) + 'Z';
     const z = t.reduce((a, p) => a + p[2], 0) / 3;
     const base = mix('d9cdbb', 'fbf7f0', Math.min(1, Math.max(0, (z - 0.05) / 0.9)));
-    const p = el('path', { d, class: 'f', fill: base }, gF);
-    p._base = base; p._c = cen(t);
-    el('path', { d, class: 'ln' }, gL);
+    const p = el('path', { d: 'M' + pts(t) + 'Z', fill: base }, gF);
+    p._base = base; p._c = cen(t); p._t = t;
     return p;
   });
+  wowFotoG = el('g', { 'clip-path': 'url(#cBase)' }, gC);
+  el('path', { d: DOMO.map(t => 'M' + pts(t) + 'Z').join(''), class: 'ln' }, gC);
   const gP = el('g', {}, svg);
   wowPerlas = RINCONES.map((r, i) => {
     const c = wowCaras[r.f]._c;
@@ -375,8 +396,8 @@ function wow() {
   $('#fPrev').onclick = () => elegir((wowSel + RINCONES.length - 1) % RINCONES.length);
   $('#fNext').onclick = () => elegir((wowSel + 1) % RINCONES.length);
   $('#fCta').addEventListener('click', e => { const r = RINCONES[wowSel]; if (r && r.ev) { e.preventDefault(); abrirPop('eventos'); } });
-  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { svg.querySelectorAll('.wimg').forEach(im => im.setAttribute('href', im.dataset.href)); io.disconnect(); } }, { rootMargin: '250px' });
-  setTimeout(() => io.observe(svg), D.classList.contains('con-intro') ? 2600 : 0);
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { precargar(RINCONES.map(r => FOTO(r.img, dk))); io.disconnect(); } }, { rootMargin: '900px 0px' });
+  io.observe(svg);
 }
 function escalarPerlas() {
   const k = $('#domoSvg').getBoundingClientRect().width / 1000 || 1;
@@ -391,27 +412,38 @@ function escalarPerlas() {
 }
 function tip(i, on) {
   const t = $('#domoTip');
-  if (!on) { t.hidden = true; if (wowSel < 0) wowCaras[RINCONES[i].f].setAttribute('fill', wowCaras[RINCONES[i].f]._base); return; }
+  if (!on) { t.hidden = true; return; }
   const c = wowCaras[RINCONES[i].f]._c; const k = $('#domoSvg').getBoundingClientRect().width / 1000;
   t.textContent = RINCONES[i].h; t.hidden = false;
   t.style.left = (c[0] * k) + 'px'; t.style.top = ((c[1] + 490) * k) + 'px';
-  if (wowSel < 0) wowCaras[RINCONES[i].f].setAttribute('fill', `url(#pw-${i})`);
 }
 function elegir(i) {
   if (i === wowSel) return;
   wowSel = i;
   $('#domoSvg').classList.add('elegido');
   wowPerlas.forEach((p, j) => p.classList.toggle('sel', j === i));
-  const o = wowCaras[RINCONES[i].f]._c;
-  const fill = `url(#pw-${i})`;
-  wowCaras.forEach(c => {
-    if (REDUCE) { c.setAttribute('fill', fill); return; }
-    c.getAnimations().forEach(a => a.cancel());
-    const dist = Math.hypot(c._c[0] - o[0], c._c[1] - o[1]);
-    const a = c.animate([{ transform: 'scale(1)' }, { transform: 'scale(.02) rotate(-60deg)' }], { duration: 200, delay: dist * 0.75, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
-    a.onfinish = () => { c.setAttribute('fill', fill); a.cancel(); c.animate([{ transform: 'scale(.02) rotate(60deg)' }, { transform: 'scale(1)' }], { duration: 340, easing: 'cubic-bezier(.2,.6,.2,1)' }); };
-  });
   const r = RINCONES[i];
+  const o = wowCaras[r.f]._c;
+  // nueva foto con máscara de caras que crecen desde la perla
+  const id = 'wm' + (wowN++);
+  const mk = el('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: -490, width: 1000, height: 600 }, wowDefs);
+  const caras = wowCaras.map(c => { const p = el('path', { d: 'M' + pts(c._t) + 'Z', fill: '#fff', class: 'f' }, mk); p._c = c._c; return p; });
+  const im = el('image', { x: 0, y: -490, width: 1000, height: 594, preserveAspectRatio: 'xMidYMid slice', mask: `url(#${id})` }, wowFotoG);
+  const lista = () => {
+    let fin = 0;
+    if (!REDUCE) caras.forEach(p => {
+      const delay = Math.hypot(p._c[0] - o[0], p._c[1] - o[1]) * 0.7;
+      fin = Math.max(fin, delay + 380);
+      p.animate([{ transform: 'scale(.02) rotate(60deg)' }, { transform: 'scale(1)' }], { duration: 380, delay, easing: 'cubic-bezier(.2,.6,.2,1)', fill: 'backwards' });
+    });
+    setTimeout(() => {
+      // la foto ya está completa: sacamos la máscara y las fotos de atrás
+      im.removeAttribute('mask'); mk.remove();
+      [...wowFotoG.children].forEach(n => { if (n !== im) n.remove(); });
+    }, fin + 60);
+  };
+  const src = FOTO(r.img, esDesk());
+  const pre = new Image(); pre.onload = pre.onerror = () => { im.setAttribute('href', src); requestAnimationFrame(lista); }; pre.src = src;
   $('#deckIdle').hidden = true;
   const f = $('#deckFicha'); f.hidden = false;
   $('#fN').textContent = String(i + 1).padStart(2, '0') + ' / 0' + RINCONES.length;
@@ -511,9 +543,21 @@ function pintarTicket() {
   $('#tWa').href = WA + encodeURIComponent(msg);
 }
 
+/* ---------- botón fijo de reservar ---------- */
+function reservarFijo() {
+  const b = $('#reservarFijo');
+  const vis = new Set();
+  const f = () => b.classList.toggle('on', scrollY > H() * 0.85 && vis.size === 0);
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); f(); }, { rootMargin: '0px 0px -12% 0px' });
+  io.observe($('#noches')); io.observe($('.pie'));
+  if (!esDesk()) io.observe($('#asomate .deck'));
+  addEventListener('scroll', f, { passive: true }); f();
+  b.addEventListener('click', () => $('#noches').scrollIntoView({ behavior: 'smooth' }));
+}
+
 /* ---------- entradas y barra ---------- */
 function revelar() {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('visto'); io.unobserve(t); setTimeout(() => t.classList.add('fin'), 1100); } }), { threshold: 0.12 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('visto'); io.unobserve(t); setTimeout(() => t.classList.add('fin'), 1100); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
   $$('.rv').forEach(n => io.observe(n));
 }
 function barra() {
@@ -530,16 +574,34 @@ addEventListener('resize', () => {
   anchoPrevio = innerWidth;
   clearTimeout(window.__rz); window.__rz = setTimeout(() => { heroA(); $('.ha').classList.add('listo'); }, 200);
 });
-$$('.trazo').forEach(domos);
-heroA(); unidades(); wow(); galeria(); eventos(); cuenta(); visorInit(); revelar(); barra(); marcarCargas();
+// logo: la intro dibuja sus propios trazos; el resto usa un único símbolo
+$$('.intro .trazo').forEach(domos);
+(() => {
+  const sv = el('svg', { width: 0, height: 0, style: 'position:absolute', 'aria-hidden': 'true' });
+  const sym = el('symbol', { id: 'logoDomos', viewBox: '0 0 300 120' }, sv);
+  const g = el('g', { class: 'trazo' }, sym); domos(g);
+  document.body.prepend(sv);
+  $$('.trazo').forEach(t => { if (t.closest('.intro') || t.closest('symbol')) return; const svgp = t.ownerSVGElement; t.remove(); el('use', { href: '#logoDomos' }, svgp); });
+})();
+heroA(); barra(); reservarFijo();
+const resto = () => {
+  unidades(); wow(); galeria(); eventos(); cuenta(); visorInit(); revelar(); marcarCargas();
+  // adelantar las fotos que se ven primero al bajar, sin competir con la carga inicial
+  setTimeout(() => {
+    $$('.u .pista .ph:first-child img, .mosaico img, .eventos__foto img').forEach(i => { i.loading = 'eager'; });
+    const dk = esDesk();
+    setTimeout(() => precargar(GALERIA.slice(1).flatMap(g => g.fotos.map((f, i) => FOTO(f, i === 0 && dk)))), 2500);
+  }, 1800);
+};
+if ('requestIdleCallback' in window) requestIdleCallback(resto, { timeout: 1200 }); else setTimeout(resto, 300);
 (() => {
   const dk = esDesk();
   const t0 = performance.now();
   if (!D.classList.contains('con-intro')) { abierto(); return; }
   introRedDibujar();
-  const minimo = dk ? 1500 : 1150, tope = dk ? 2600 : 1700;
+  const minimo = dk ? 1050 : 900, tope = dk ? 1800 : 1400;
   Promise.race([
-    Promise.all([dk ? precargar(['h33', 'h16', 'h40'].map(f => IMG(f, dk))) : 0, document.fonts ? document.fonts.ready : 0]),
+    Promise.all([dk ? precargar(['h33', 'h16', 'h40'].map(f => `img/${f}-${devicePixelRatio > 1.3 ? 1600 : 900}.webp`)) : 0, document.fonts ? document.fonts.ready : 0]),
     new Promise(r => setTimeout(r, tope))
   ]).then(() => setTimeout(abrirIntro, Math.max(0, minimo - (performance.now() - t0))));
 })();
